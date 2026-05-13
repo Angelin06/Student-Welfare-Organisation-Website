@@ -1,0 +1,112 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>SWO - Testimonials</title>
+    <link rel="stylesheet" href="stylecopy.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="swologo.png" alt="logo" width="120px" height="100px">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="homecopy.html">Home</a></li>
+                <li><a href="aboutcopy.html">About Us</a></li>
+                <li><a href="servicescopy.html">Services</a></li>
+                <li><a href="blogcopy.html">Blogs</a></li>
+                <li><a href="testimonialscopy.html">Testimonials</a></li>
+                <li><a href="contactcopy.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="testimonials" class="testimonials">
+
+        <h1 class="section-title">Testimonials</h1>
+        <p class="intro-text">
+            Discover heartfelt stories and inspiring experiences shared by students, alumni, and faculty. Our testimonials reflect the vibrant spirit, supportive community, and impactful journey that define life at our university.
+        </p>
+
+        <div class="testimonial-slider">
+            <div class="testimonial-track" id="testimonialTrack">
+                <div class="testimonial-card">
+                    <img src="person1.png" alt="Person 1" class="testimonial-img">
+                    <p class="testimonial-name">SWO Member '24</p>
+                    <p class="testimonial-quote">"The Student Welfare Office renders a platform for students to showcase and implement their talents."</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="person1.png" alt="Person 2" class="testimonial-img">
+                    <p class="testimonial-name">Creatives Member</p>
+                    <p class="testimonial-quote">"Being in SWO Creatives helped me discover my potential and build lifelong friendships."</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="person1.png" alt="Person 3" class="testimonial-img">
+                    <p class="testimonial-name">SWO Head '23</p>
+                    <p class="testimonial-quote">"SWO equips students with skills that are required for them to survive in this dynamic world."</p>
+                </div>
+                <div class="testimonial-card">
+                    <img src="person1.png" alt="Person 4" class="testimonial-img">
+                    <p class="testimonial-name">SWO Member '22</p>
+                    <p class="testimonial-quote">"I am truly indebted to this great platform for giving me, as well hundreds of students a plethora of opportunities that transformed each one of us into better individuals."</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-buttons">
+            <button onclick="prevTestimonial()">&#8592; Prev</button>
+            <button onclick="nextTestimonial()">Next &#8594;</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-info">
+            <div class="fcol">
+                <img src="swologo.jpg" alt="SWO" class="fslogo">
+                <p>Student Welfare Organisation</p>
+                <img src="clogo.png" alt="CU" class="fclogo">
+                <p>Christ University, Yeshwantpur, Bangalore</p>
+            </div>
+            <div class="fcol">
+                <h4>Quick Info</h4>
+                <p>Location: Yeshwantpur Campus, Bangalore</p>
+                <p>Office Hours: Mon–Fri, 9:30 AM – 3:30 PM</p>
+                <p>Events | Blog | Testimonials</p>
+            </div>
+            <div class="fcol">
+                <h4>Contact Us:</h4>
+                <p>Email: swo@christuniversity.in</p>
+                <p>Phone: +91 98764 24000</p>
+                <p>Instagram: @swo_xyzuniversity</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            &copy; 2025 Student Welfare Organisation
+        </div>
+    </footer>
+
+    <script>
+        let index = 0;
+        function showTestimonial() {
+            const track = document.getElementById("testimonialTrack");
+            const width = track.clientWidth;
+            track.style.transform = `translateX(-${index * width}px)`;
+        }
+
+        function nextTestimonial() {
+            const total = document.querySelectorAll('.testimonial-card').length;
+            index = (index + 1) % total;
+            showTestimonial();
+        }
+
+        function prevTestimonial() {
+            const total = document.querySelectorAll('.testimonial-card').length;
+            index = (index - 1 + total) % total;
+            showTestimonial();
+        }
+
+        window.addEventListener("resize", showTestimonial);
+    </script>
+</body>
+</html>
